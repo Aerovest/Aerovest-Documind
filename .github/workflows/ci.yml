@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    name: Basic Repo & Quality Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for merge conflict markers
+        run: |
+          if grep -rnE "^(<<<<<<<|>>>>>>>)" --exclude-dir=.git .; then
+            echo "Merge conflict markers found!"
+            exit 1
+          fi
+
+      - name: Verify no large files (>5MB)
+        run: |
+          large_files=$(find . -path ./.git -prune -o -type f -size +5M -print)
+          if [ -n "$large_files" ]; then
+            echo "Large files detected:"
+            echo "$large_files"
+            exit 1
+          fi
