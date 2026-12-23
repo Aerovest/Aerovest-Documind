@@ -14,3 +14,11 @@ An evidence-first, domain-agnostic document intelligence engine that uses **Patr
 4. [Technical Architecture](docs/04-technical-architecture.md)
 5. [Evaluation Methodology](docs/05-evaluation-methodology.md)
 6. [Five-Day Execution Plan](docs/06-five-day-execution-plan.md)
+
+## Contributor Setup
+
+Enable the repository's pre-push hook (blocks accidental direct pushes to `main`):
+
+```bash
+git config core.hooksPath .githooks
+```
